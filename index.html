@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cohen Brunner Thomas — Graphics Programmer</title>
+  <meta
+    name="description"
+    content="Cohen Brunner Thomas, graphics programmer in Auckland. Blender Cycles, Vulkan atmospheric rendering and game development."
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="mesh.js"></script>
+  <header>
+    <nav>
+      <a class="brand" href="#top"
+        ><svg
+          width="32"
+          height="36"
+          viewBox="0 0 32 36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            d="M30 10 16 2 2 10v16l14 8 14-8v-8l-14 8-7-4v-8l14-8M2 10l14 8 14-8M16 18v16"
+          /></svg
+        >CBT</a
+      >
+      <a href="#work">Work</a><a href="#about">About</a
+      ><a href="#contact">Contact</a
+      ><a class="cv" href="Cohen-Brunner-Thomas-CV.pdf">CV ↗</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="intro">
+        <div class="label"><i></i> Graphics programmer</div>
+        <h1>Cohen<br />Brunner Thomas<span>.</span></h1>
+        <p>
+          I write shaders and rendering code in C++, Vulkan and GLSL. Based in
+          Auckland, New Zealand.
+        </p>
+        <div class="actions">
+          <a class="primary" href="#work">View work　↓</a
+          ><a class="button" href="https://github.com/King-Clawthorne"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M12 0a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18a4.64 4.64 0 0 1 1.23 3.22c0 4.62-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0"
+              /></svg
+            >GitHub ↗</a
+          >
+        </div>
+      </div>
+      <figure>
+        <canvas aria-label="Rotating wireframe trefoil knot"></canvas>
+        <figcaption>
+          <button aria-label="Pause rotation">Ⅱ</button> Trefoil knot &nbsp; /
+          &nbsp; Wireframe
+        </figcaption>
+      </figure>
+    </section>
+    <section id="work">
+      <div class="heading">
+        <h2>Selected work</h2>
+        <a href="Portfolio.pdf">Portfolio PDF ↗</a>
+      </div>
+      <div class="grid">
+        <article>
+          <a href="https://projects.blender.org/blender/blender/pulls/166292"
+            ><img
+              src="assets/0.webp"
+              alt="Paired Burley sphere renders before and after the patch"
+          /></a>
+          <div class="label">C++ · Open source</div>
+          <h3>Blender Cycles</h3>
+          <p>
+            I replaced the iterative solver for Burley subsurface scattering
+            with a closed-form inverse. Blender merged my patch in November
+            2026.
+          </p>
+          <details>
+            <summary>Benchmark results</summary>
+            <p>
+              Across roughly one million inputs, median CPU time fell from 56.08
+              to 19.11 ms. CUDA kernel time fell from 0.0209 to 0.0109 ms on an
+              RTX 5060 Ti. These timings isolate the sampling function.
+            </p>
+            <a href="assets/0.webp">Compare renders ↗</a>
+          </details>
+          <a href="https://projects.blender.org/blender/blender/pulls/166292"
+            >View pull request ↗</a
+          >
+        </article>
+        <article>
+          <a href="https://github.com/King-Clawthorne/Vulkanic"
+            ><img
+              src="assets/1.webp"
+              alt="Vulkanic rendering a low sun in a gold and grey sky"
+          /></a>
+          <div class="label">C++ · Vulkan · GLSL</div>
+          <h3>Vulkanic</h3>
+          <p>
+            I built an interactive sky renderer to explore how polarization
+            changes the light reaching a camera. A compute shader models
+            Rayleigh scattering and writes directly to the swapchain.
+          </p>
+          <details>
+            <summary>Rendering model</summary>
+            <p>
+              I used Stokes vectors and Mueller matrices for linear and
+              elliptical polarization. The model samples each view ray once and
+              approximates optical depth at the midpoint. The README covers
+              tutorials and AI assistance.
+            </p>
+            <a
+              href="https://github.com/King-Clawthorne/Vulkanic/blob/b32f3d071fc7185a43c50aa2a35f29ace618c5dd/shaders/Main.comp"
+              >Read the shader ↗</a
+            >
+          </details>
+          <a href="https://github.com/King-Clawthorne/Vulkanic"
+            >View source ↗</a
+          >
+        </article>
+        <article>
+          <div class="label">Windows · Co-developer</div>
+          <h3>The Bodyguard</h3>
+          <p>
+            I’m co-developing a deduction game where players ask yes-or-no
+            questions to identify a hidden card. The Windows version includes
+            offline matches against a computer opponent.
+          </p>
+          <a href="https://cohenthomas.itch.io/the-bodyguard"
+            >View on itch.io ↗</a
+          >
+        </article>
+        <article>
+          <div class="label">Godot · GDScript · KiwiHacks</div>
+          <h3>Earthward</h3>
+          <p>
+            I programmed a space exploration game with a team of artists and
+            designers. We had the core loop playable within 24 hours. Players
+            send rockets to gather resources and restore Earth’s health.
+          </p>
+          <a href="https://cohenthomas.itch.io/earthward">View on itch.io ↗</a
+          >　<a href="https://github.com/King-Clawthorne/kiwihacks"
+            >Source ↗</a
+          >
+        </article>
+      </div>
+    </section>
+    <section id="about">
+      <h2>About me</h2>
+      <p>
+        I’m a graphics programmer in Auckland looking for my first full-time
+        role in graphics or shader programming. I like working on both sides of
+        a renderer, from the maths behind light transport to the C++ that gets
+        each frame onto the screen.
+      </p>
+      <p>
+        I study at Wentworth Computer Science College and hold Unity
+        certifications in programming, art and VR development.
+      </p>
+      <a href="https://www.credly.com/users/cohen-thomas.7771486c"
+        >View credentials ↗</a
+      >
+    </section>
+    <section id="contact">
+      <h2>Get in touch</h2>
+      <a href="mailto:cohenbt2009@gmail.com">cohenbt2009@gmail.com ↗</a>
+    </section>
+  </main>
+</html>
