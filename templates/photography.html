@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Photography{% endblock %}
+{% block description %}Photography by Cohen Brunner Thomas, from close-ups of wildlife and plants to coastal views and night scenes.{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="photography.css" />
+    <script defer src="photography.js"></script>
+{%- endblock %}
+
+{% macro photo(name, alt, width=960, height=540, eager=false, priority=false) -%}
+          <a href="assets/Photography/{{ name }}.webp">
+            <img
+              src="assets/Photography/{{ name }}-small.webp"
+              width="{{ width }}"
+              height="{{ height }}"
+              alt="{{ alt }}"
+              loading="{{ 'eager' if eager else 'lazy' }}"{% if priority %} fetchpriority="high"{% endif %}
+            />
+          </a>
+{%- endmacro %}
+
+{% block content %}
+      <div class="gallery-heading">
+        <div class="label"><i></i> Cohen Brunner Thomas</div>
+        <h1>Photography<span>.</span></h1>
+        <button id="slideshow" aria-haspopup="dialog" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M3 1.5 14 8 3 14.5Z" />
+          </svg>
+          Slideshow
+        </button>
+      </div>
+      <div class="gallery">
+        <div class="featured">
+          {{ photo("ray", "A ray glides beneath a spotted whale shark in deep blue water", width=1600, height=900, eager=true, priority=true) }}
+          {{ photo("lotus", "A pale pink lotus flower and a broad green leaf against a wooden wall", eager=true) }}
+          {{ photo("arch", "A mossy stone arch frames a row of boats beside a grassy slope", eager=true) }}
+        </div>
+        <div class="close-ups">
+          {{ photo("hedgehog", "A hedgehog noses through the grass", height=642) }}
+          {{ photo("fern", "Fine silvery hairs on a tightly coiled fern frond", height=642) }}
+          {{ photo("gulls", "Two gulls beside yellow flowers at the water’s edge", height=642) }}
+        </div>
+        {{ photo("coast", "An aerial view across tree-lined suburbs to the sea and an island on the horizon", width=1280, height=720) }}
+        <div class="night">
+          {{ photo("street", "Cars pass a stone church and a row of warm lights at night") }}
+          {{ photo("shore", "Channel markers stand in still water beneath a cloudy night sky") }}
+          {{ photo("violet", "A circular sculpture illuminated from below by violet lights", width=720, height=1280) }}
+        </div>
+      </div>
+      <footer>
+        <a href="index.html">← Main portfolio</a>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+{%- endblock %}
+
+{% block dialog %}
+    <dialog aria-label="Photo viewer">
+      <div class="viewer-header">
+        <output></output>
+        <button id="close" aria-label="Close viewer" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <div class="frame"></div>
+      <div class="controls">
+        <button id="previous" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+        </button>
+        <button id="playback" aria-label="Play slideshow">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="play" d="M6 4 20 12 6 20Z" />
+            <path class="pause" d="M8 5v14M16 5v14" />
+          </svg>
+        </button>
+        <button id="next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+        </button>
+      </div>
+    </dialog>
+{%- endblock %}

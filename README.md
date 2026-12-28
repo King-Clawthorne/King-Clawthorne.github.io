@@ -1,12 +1,30 @@
-# Cohen Brunner Thomas — Graphics programming portfolio
+# Cohen Brunner Thomas - Graphics programming portfolio
 
 My portfolio covers a sampling optimisation for Blender Cycles, my Vulkanic atmospheric renderer and two games I worked on, The Bodyguard and Earthward.
 
-The site uses HTML, CSS and JavaScript with no build step or external dependencies. The animated trefoil knot runs on a 2D canvas and starts paused when the browser requests reduced motion.
+The [photography gallery](photography.html) has its own page. Both pages share a Flask layout and navigation in [templates/base.html](templates/base.html).
 
 ## Preview locally
 
-Open [index.html](index.html) in a browser. To preview over HTTP, run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and visit [localhost](http://127.0.0.1:8000/).
+Run these commands from the repository root and open [localhost](http://127.0.0.1:5000/).
+
+```sh
+python -m pip install -r requirements.txt
+python -m flask run --debug
+```
+
+Edit [the portfolio](templates/index.html) or [the gallery](templates/photography.html) in `templates/`. The CSS, JavaScript, PDFs and WebP images are shared by Flask and GitHub Pages. Keep the original camera JPEGs out of Git.
+
+## Export for GitHub Pages
+
+GitHub Pages serves the root of `main`. After editing the templates, regenerate both HTML files and commit them with the source changes.
+
+```sh
+python -m flask build
+python -m flask build --check
+```
+
+The check fails if the exported pages are missing or out of date. You can open [index.html](index.html) directly to preview the exported site without running Flask.
 
 ## Licence
 

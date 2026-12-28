@@ -1,0 +1,6 @@
+# Only publish the WebP copies, which omit camera and GPS metadata.
+/assets/Photography/*.[jJ][pP][gG]
+
+.venv/
+__pycache__/
+.env

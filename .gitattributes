@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.pdf binary
+*.webp binary
+*.[jJ][pP][gG] binary
+*.svg text
+
+# Flask renders these two files for GitHub Pages.
+/index.html linguist-generated=true
+/photography.html linguist-generated=true
