@@ -6,10 +6,10 @@ The [photography gallery](photography.html) has its own page. Both pages share a
 
 ## Preview locally
 
-Run these commands from the repository root and open [localhost](http://127.0.0.1:5000/).
+Use pip 25.1 or newer to install the development dependencies from [pyproject.toml](pyproject.toml). Run these commands from the repository root and open [localhost](http://127.0.0.1:5000/).
 
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install --group dev
 python -m flask run --debug
 ```
 

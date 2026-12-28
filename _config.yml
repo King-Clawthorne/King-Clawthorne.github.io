@@ -1,6 +1,6 @@
 # GitHub Pages publishes the pre-rendered HTML from the repository root.
 exclude:
   - app.py
-  - requirements.txt
+  - pyproject.toml
   - templates/
   - README.md
