@@ -125,14 +125,6 @@ p {
   border-radius: 7px;
   gap: 10px;
 }
-.primary {
-  background: var(--blue);
-  color: #071220;
-}
-.primary:hover {
-  background: #acf;
-  color: #071220;
-}
 .heading {
   justify-content: space-between;
   margin-bottom: 32px;
