@@ -114,7 +114,9 @@ p {
   text-wrap: balance;
 }
 .work-links {
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 12px clamp(26px, 5vw, 48px);
+  white-space: nowrap;
 }
 .heading {
   flex-wrap: wrap;
