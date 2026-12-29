@@ -24,8 +24,7 @@ header {
 }
 nav,
 .brand,
-.actions,
-.actions a,
+.work-links,
 .heading,
 .label {
   display: flex;
@@ -53,8 +52,7 @@ a {
   text-decoration: none;
   font-weight: 600;
 }
-nav a,
-.button {
+nav a {
   color: #edf1fa;
 }
 a:hover,
@@ -63,8 +61,7 @@ summary:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-.cv,
-.button {
+.cv {
   border: 1px solid #414b59;
   border-radius: 7px;
   padding: 10px 18px;
@@ -111,21 +108,17 @@ p {
   max-width: 680px;
 }
 .hero p {
+  margin-bottom: 0;
   font-size: clamp(17px, 1.45vw, 21px);
   max-width: none;
   text-wrap: balance;
 }
-.actions {
-  gap: 14px;
-  margin-top: 32px;
-}
-.actions a {
-  height: 48px;
-  padding: 0 23px;
-  border-radius: 7px;
-  gap: 10px;
+.work-links {
+  gap: 20px;
 }
 .heading {
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: space-between;
   margin-bottom: 32px;
 }
@@ -191,10 +184,6 @@ summary {
   }
   .grid {
     grid-template-columns: 1fr;
-  }
-  .actions a {
-    padding: 0 16px;
-    font-size: 14px;
   }
   .heading a {
     font-size: 13px;
