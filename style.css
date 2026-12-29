@@ -43,7 +43,6 @@ nav {
   gap: 10px;
   letter-spacing: -1px;
 }
-.brand svg,
 nav [aria-current="page"],
 span,
 a,
@@ -228,8 +227,9 @@ summary {
   .brand {
     margin-right: 0;
   }
-  .brand svg {
+  .brand img {
     width: 26px;
+    height: 26px;
   }
   .cv {
     white-space: nowrap;
