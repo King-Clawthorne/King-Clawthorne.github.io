@@ -33,10 +33,8 @@
           </svg>
           CBT
         </a>
-        <a href="{{ home }}#work">Work</a>
+        <a href="index.html"{% if request.endpoint == "index" %} aria-current="page"{% endif %}>Main</a>
         <a href="photography.html"{% if request.endpoint == "photography" %} aria-current="page"{% endif %}>Photography</a>
-        <a href="{{ home }}#about">About</a>
-        <a href="{{ home }}#contact">Contact</a>
         <a class="cv" href="Cohen-Brunner-Thomas-CV.pdf">CV ↗</a>
       </nav>
     </header>
