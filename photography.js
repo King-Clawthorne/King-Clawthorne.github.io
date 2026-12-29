@@ -2,7 +2,8 @@ const photos = [...document.querySelectorAll(".gallery a")];
 const viewer = document.querySelector("dialog");
 const frame = viewer.querySelector(".frame");
 const image = new Image();
-frame.append(image);
+frame.prepend(image);
+const caption = frame.querySelector(".caption");
 const counter = viewer.querySelector("output");
 const playback = document.querySelector("#playback");
 const slideshow = document.querySelector("#slideshow");
@@ -17,6 +18,7 @@ function showPhoto(index) {
 
   // Keep the swipe target in place when the full photo replaces its preview.
   image.alt = thumbnail.alt;
+  caption.textContent = thumbnail.alt;
   image.src = thumbnail.src;
   const full = new Image();
   full.onload = () => {

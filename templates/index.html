@@ -34,11 +34,11 @@
         </div>
         <div class="grid">
           <article>
-            <a href="https://projects.blender.org/blender/blender/pulls/166292"
-              ><img
-                src="assets/0.webp"
-                alt="Paired Burley sphere renders before and after the patch"
-            /></a>
+            {% set description = "Paired Burley sphere renders before and after the patch" -%}
+            <a class="preview" href="https://projects.blender.org/blender/blender/pulls/166292">
+              <img src="assets/0.webp" alt="{{ description }}" />
+              <span class="caption" aria-hidden="true">{{ description }}</span>
+            </a>
             <div class="label">C++ · Open source</div>
             <h3>Blender Cycles</h3>
             <p>
@@ -60,11 +60,11 @@
             >
           </article>
           <article>
-            <a href="https://github.com/King-Clawthorne/Vulkanic"
-              ><img
-                src="assets/1.webp"
-                alt="Vulkanic rendering a low sun in a gold and grey sky"
-            /></a>
+            {% set description = "Vulkanic rendering a low sun in a gold and grey sky" -%}
+            <a class="preview" href="https://github.com/King-Clawthorne/Vulkanic">
+              <img src="assets/1.webp" alt="{{ description }}" />
+              <span class="caption" aria-hidden="true">{{ description }}</span>
+            </a>
             <div class="label">C++ · Vulkan · GLSL</div>
             <h3>Vulkanic</h3>
             <p>

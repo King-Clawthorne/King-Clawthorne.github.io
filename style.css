@@ -150,12 +150,41 @@ h3 {
   grid-template-columns: 1fr 1fr;
   gap: 46px 32px;
 }
+.preview,
+.gallery a,
+.frame {
+  position: relative;
+}
+.preview {
+  display: block;
+  margin-bottom: 22px;
+}
+.caption {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 20px);
+  padding: 7px 11px;
+  border-radius: 6px;
+  background: rgb(9 12 17 / 90%);
+  color: #f5f7fc;
+  font: 14px/1.4 Arial, sans-serif;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+img:hover + .caption,
+a:focus-visible > .caption {
+  opacity: 1;
+}
 article img {
+  display: block;
   width: 100%;
   aspect-ratio: 2;
   object-fit: cover;
   border-radius: 12px;
-  margin-bottom: 22px;
 }
 article:nth-child(2) img {
   object-position: center bottom;
